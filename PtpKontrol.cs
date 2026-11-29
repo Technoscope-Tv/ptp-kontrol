@@ -26,8 +26,8 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("Kamil Özgen · Technoscope")]
 [assembly: AssemblyCopyright("© 2026 Kamil Özgen · Technoscope")]
 [assembly: AssemblyDescription("PTP (IEEE 1588) izleme aracı: ST 2110, AES67, Dante")]
-[assembly: AssemblyVersion("1.0.0.0")]
-[assembly: AssemblyFileVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.1.0.0")]
+[assembly: AssemblyFileVersion("1.1.0.0")]
 
 namespace Technoscope
 {
@@ -1577,7 +1577,7 @@ namespace Technoscope
                 Location = new Point(190, y), AutoSize = true
             };
             p.Controls.Add(chkPaylas);
-            lblSayac = new Label { Location = new Point(640, y + 2), Size = new Size(302, 22), TextAlign = ContentAlignment.MiddleRight, ForeColor = Color.FromArgb(60, 70, 85) };
+            lblSayac = new Label { Location = new Point(700, y + 2), Size = new Size(242, 22), TextAlign = ContentAlignment.MiddleRight, ForeColor = Color.FromArgb(60, 70, 85) };
             p.Controls.Add(lblSayac);
             y += 28;
             btnBaslat = new Button { Text = Dil.T("▶ Dinlemeyi başlat", "▶ Start listening", "▶ Mithören starten"), Location = new Point(190, y), Size = new Size(200, 34), FlatStyle = FlatStyle.Flat, BackColor = Mavi, ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 10.5f), Tag = "sabit", Cursor = Cursors.Hand };
