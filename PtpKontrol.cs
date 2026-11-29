@@ -568,6 +568,7 @@ namespace Technoscope
         DateTime sonSyncVaris;
         double jOrt, jKare; int jSay;
 
+        public string AlanKisa { get { return Surum == 1 ? "v1 · " + (Altalan == "" ? "?" : Altalan) : "v2 · d" + Domain; } }
         public string Alan { get { return Surum == 1 ? "PTPv1 · " + (Altalan == "" ? "?" : Altalan) : "PTPv2 · domain " + Domain; } }
         public bool Master { get { return AnnounceSay > 0 || (Surum == 1 && SonAnnounce != null) || BuPc; } }
         public bool Istemci { get { return !Master && (DelayReqSay > 0 || PdelaySay > 0); } }
@@ -1485,7 +1486,7 @@ namespace Technoscope
             Font = new Font("Segoe UI", 9.5f);
             AutoScaleMode = AutoScaleMode.Dpi;
             AutoScaleDimensions = new SizeF(96f, 96f);
-            ClientSize = new Size(980, 930);
+            ClientSize = new Size(980, 734);
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
 
             // ---- Başlık ----
@@ -1550,15 +1551,15 @@ namespace Technoscope
             // ---- Açıklama ----
             Controls.Add(new Label
             {
-                Text = Dil.T("Ağdaki PTP grandmaster'larını, istemcileri ve mesaj hızlarını gösterir; birden fazla master, domain karışıklığı ve kesinti gibi sorunlarda uyarır. Sadece dinler; Master modunu siz açmadıkça ağa hiçbir şey göndermez.",
-                             "Shows the PTP grandmasters, clients and message rates on the network and warns about multiple masters, domain mix-ups and outages. It only listens; nothing is sent unless you turn on Master mode.",
-                             "Zeigt PTP-Grandmaster, Clients und Nachrichtenraten im Netz und warnt bei mehreren Mastern, Domain-Verwechslungen und Ausfällen. Hört nur mit; ohne Master-Modus wird nichts gesendet."),
-                Location = new Point(16, 128), Size = new Size(948, 40), ForeColor = Color.FromArgb(60, 70, 85)
+                Text = Dil.T("Ağdaki PTP grandmaster'larını ve istemcileri gösterir, sorunlarda uyarır. Sadece dinler; Master modunu açmadıkça ağa hiçbir şey göndermez.",
+                             "Shows the PTP grandmasters and clients on the network and warns about problems. It only listens; nothing is sent unless you turn on Master mode.",
+                             "Zeigt PTP-Grandmaster und Clients im Netz und warnt bei Problemen. Hört nur mit; ohne Master-Modus wird nichts gesendet."),
+                Location = new Point(16, 126), Size = new Size(948, 22), ForeColor = Color.FromArgb(60, 70, 85)
             });
 
-            var p = new Panel { Location = new Point(12, 176), Size = new Size(956, 714), BorderStyle = BorderStyle.FixedSingle };
+            var p = new Panel { Location = new Point(12, 152), Size = new Size(956, 556), BorderStyle = BorderStyle.FixedSingle };
             Controls.Add(p);
-            int y = 12;
+            int y = 10;
             p.Controls.Add(new Label { Text = Dil.T("Ağ kartı", "Network card", "Netzwerkkarte"), Location = new Point(12, y + 3), AutoSize = true });
             cmbKart = new ComboBox { Location = new Point(190, y), Size = new Size(560, 26), DropDownStyle = ComboBoxStyle.DropDownList };
             cmbKart.SelectedIndexChanged += (o, e) => KartBilgisi();
@@ -1566,46 +1567,50 @@ namespace Technoscope
             btnYenile = new Button { Text = Dil.T("Yenile", "Refresh", "Aktualisieren"), Location = new Point(758, y - 1), Size = new Size(108, 28), FlatStyle = FlatStyle.System };
             btnYenile.Click += (o, e) => KartlariYukle(SeciliId());
             p.Controls.Add(btnYenile);
-            y += 32;
+            y += 30;
             lblKart = new Label { Location = new Point(190, y), Size = new Size(750, 22), ForeColor = Color.FromArgb(60, 70, 85) };
             p.Controls.Add(lblKart);
-            y += 26;
+            y += 24;
             chkPaylas = new CheckBox
             {
                 Text = Dil.T("Dante Controller / Dante Virtual Soundcard açık (319/320 portlarını paylaş)", "Dante Controller / Dante Virtual Soundcard is running (share ports 319/320)", "Dante Controller / Dante Virtual Soundcard läuft (Ports 319/320 teilen)"),
                 Location = new Point(190, y), AutoSize = true
             };
             p.Controls.Add(chkPaylas);
-            y += 34;
-            btnBaslat = new Button { Text = Dil.T("▶ Dinlemeyi başlat", "▶ Start listening", "▶ Mithören starten"), Location = new Point(190, y), Size = new Size(200, 36), FlatStyle = FlatStyle.Flat, BackColor = Mavi, ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 10.5f), Tag = "sabit", Cursor = Cursors.Hand };
+            lblSayac = new Label { Location = new Point(640, y + 2), Size = new Size(302, 22), TextAlign = ContentAlignment.MiddleRight, ForeColor = Color.FromArgb(60, 70, 85) };
+            p.Controls.Add(lblSayac);
+            y += 28;
+            btnBaslat = new Button { Text = Dil.T("▶ Dinlemeyi başlat", "▶ Start listening", "▶ Mithören starten"), Location = new Point(190, y), Size = new Size(200, 34), FlatStyle = FlatStyle.Flat, BackColor = Mavi, ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 10.5f), Tag = "sabit", Cursor = Cursors.Hand };
             btnBaslat.FlatAppearance.BorderSize = 0;
             btnBaslat.Click += (o, e) => BaslatDurdur();
             p.Controls.Add(btnBaslat);
-            lblDurum = new Label { Location = new Point(402, y + 2), Size = new Size(380, 34), Font = new Font("Segoe UI Semibold", 10f), TextAlign = ContentAlignment.MiddleLeft };
+            lblDurum = new Label { Location = new Point(402, y + 2), Size = new Size(304, 30), Font = new Font("Segoe UI Semibold", 10f), TextAlign = ContentAlignment.MiddleLeft };
             p.Controls.Add(lblDurum);
-            lblSayac = new Label { Location = new Point(786, y), Size = new Size(156, 36), TextAlign = ContentAlignment.MiddleRight, ForeColor = Color.FromArgb(60, 70, 85) };
-            p.Controls.Add(lblSayac);
+            btnTemizle = new Button { Text = Dil.T("Listeyi temizle", "Clear list", "Liste leeren"), Location = new Point(714, y + 3), Size = new Size(110, 28), FlatStyle = FlatStyle.System };
+            p.Controls.Add(btnTemizle);
+            btnExcel = new Button { Text = Dil.T("Excel'e aktar", "Export to Excel", "Nach Excel"), Location = new Point(832, y + 3), Size = new Size(110, 28), FlatStyle = FlatStyle.System };
+            p.Controls.Add(btnExcel);
 
-            y = 150;
-            lblOzet = new Label { Location = new Point(12, y), Size = new Size(930, 92), Font = new Font("Segoe UI", 9.5f), BorderStyle = BorderStyle.FixedSingle, Padding = new Padding(6, 4, 6, 4) };
+            y = 134;
+            lblOzet = new Label { Location = new Point(12, y), Size = new Size(930, 72), Font = new Font("Segoe UI", 9f), BorderStyle = BorderStyle.FixedSingle, Padding = new Padding(6, 3, 6, 3) };
             p.Controls.Add(lblOzet);
-            lblUyari = new Label { Location = new Point(12, y + 96), Size = new Size(930, 64), Font = new Font("Segoe UI", 9.5f) };
+            lblUyari = new Label { Location = new Point(12, y + 76), Size = new Size(930, 48), Font = new Font("Segoe UI", 9f) };
             p.Controls.Add(lblUyari);
 
-            y = 316;
-            lv = new ListView { View = View.Details, FullRowSelect = true, Location = new Point(12, y), Size = new Size(930, 200), HideSelection = false };
-            lv.Columns.Add(Dil.T("Rol", "Role", "Rolle"), 70);
-            lv.Columns.Add(Dil.T("Alan", "Domain", "Domain"), 118);
-            lv.Columns.Add("IP", 100);
-            lv.Columns.Add("Clock ID", 156);
-            lv.Columns.Add(Dil.T("Üretici", "Manufacturer", "Hersteller"), 112);
-            lv.Columns.Add("P1/P2", 56);
-            lv.Columns.Add("Class", 46);
-            lv.Columns.Add(Dil.T("Doğruluk", "Accuracy", "Genauigkeit"), 66);
+            y = 260;
+            lv = new ListView { View = View.Details, FullRowSelect = true, Location = new Point(12, y), Size = new Size(930, 152), HideSelection = false };
+            lv.Columns.Add(Dil.T("Rol", "Role", "Rolle"), 58);
+            lv.Columns.Add(Dil.T("Alan", "Domain", "Domain"), 80);
+            lv.Columns.Add("IP", 98);
+            lv.Columns.Add("Clock ID", 150);
+            lv.Columns.Add(Dil.T("Üretici", "Manufacturer", "Hersteller"), 110);
+            lv.Columns.Add("P1/P2", 64);
+            lv.Columns.Add("Class", 44);
+            lv.Columns.Add(Dil.T("Doğruluk", "Accuracy", "Genauigk."), 64);
             lv.Columns.Add("Sync/s", 52);
             lv.Columns.Add("Ann./s", 50);
-            lv.Columns.Add(Dil.T("Yakl. fark", "Approx. offset", "Ca. Abw."), 76);
-            lv.Columns.Add("Jitter", 56);
+            lv.Columns.Add(Dil.T("Yakl. fark", "≈ Offset", "Ca. Abw."), 74);
+            lv.Columns.Add("Jitter", 60);
             p.Controls.Add(lv);
             var ipucu = new ToolTip();
             ipucu.SetToolTip(lv, Dil.T("Yakl. fark: PTP saati ile bu bilgisayarın saati arasındaki yaklaşık fark (yazılım ölçümü, ms seviyesi).\nJitter: Sync mesajlarının varış aralığındaki sapma.",
@@ -1613,8 +1618,8 @@ namespace Technoscope
                                        "Ca. Abw.: ungefähre Differenz zwischen PTP-Zeit und Uhr dieses Computers (Softwaremessung, ms-Bereich).\nJitter: Streuung der Sync-Ankunftsabstände."));
 
             // ---- Master (simülatör) ----
-            y = 522;
-            var grp = new GroupBox { Text = Dil.T("PTP Master (simülatör) — sadece test ve lab için", "PTP Master (simulator) — for tests and labs only", "PTP-Master (Simulator) — nur für Tests und Labor"), Location = new Point(12, y), Size = new Size(930, 92) };
+            y = 418;
+            var grp = new GroupBox { Text = Dil.T("PTP Master (simülatör) — sadece test ve lab için", "PTP Master (simulator) — for tests and labs only", "PTP-Master (Simulator) — nur für Tests und Labor"), Location = new Point(12, y), Size = new Size(930, 82) };
             p.Controls.Add(grp);
             grp.Controls.Add(new Label { Text = Dil.T("Profil", "Profile", "Profil"), Location = new Point(12, 28), AutoSize = true });
             cmbProfil = new ComboBox { Location = new Point(64, 24), Size = new Size(240, 26), DropDownStyle = ComboBoxStyle.DropDownList };
@@ -1635,22 +1640,18 @@ namespace Technoscope
             btnMaster = new Button { Text = Dil.T("Master'ı başlat", "Start master", "Master starten"), Location = new Point(764, 22), Size = new Size(154, 30), FlatStyle = FlatStyle.System, Enabled = false };
             btnMaster.Click += (o, e) => MasterBaslatDurdur();
             grp.Controls.Add(btnMaster);
-            lblMaster = new Label { Location = new Point(12, 58), Size = new Size(906, 28), ForeColor = Color.FromArgb(60, 70, 85),
+            lblMaster = new Label { Location = new Point(12, 56), Size = new Size(906, 22), ForeColor = Color.FromArgb(60, 70, 85),
                 Text = Dil.T("Önce dinlemeyi başlatın. Varsayılan P1 250 / class 248: ağda gerçek bir grandmaster varsa o kazanır.", "Start listening first. Default P1 250 / class 248: a real grandmaster on the network wins.", "Zuerst Mithören starten. Standard P1 250 / Class 248: ein echter Grandmaster im Netz gewinnt.") };
             grp.Controls.Add(lblMaster);
 
             // ---- Olay günlüğü ----
-            txtLog = new TextBox { Location = new Point(12, 620), Size = new Size(930, 82), Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Font = new Font("Consolas", 9f) };
+            txtLog = new TextBox { Location = new Point(12, 506), Size = new Size(930, 42), Multiline = true, ReadOnly = true, ScrollBars = ScrollBars.Vertical, Font = new Font("Consolas", 9f) };
             p.Controls.Add(txtLog);
 
             // ---- Alt satır ----
-            btnExcel = new Button { Text = Dil.T("Excel'e aktar", "Export to Excel", "Nach Excel"), Location = new Point(856, 896), Size = new Size(112, 28), FlatStyle = FlatStyle.System };
             btnExcel.Click += (o, e) => ExceleAktar();
-            Controls.Add(btnExcel);
-            btnTemizle = new Button { Text = Dil.T("Listeyi temizle", "Clear list", "Liste leeren"), Location = new Point(736, 896), Size = new Size(112, 28), FlatStyle = FlatStyle.System };
             btnTemizle.Click += (o, e) => { if (Iz != null) { Iz.Temizle(); if (Mas != null) lock (Iz.Kilit) Iz.Saatler[Mas.Kendisi.Anahtar] = Mas.Kendisi; } lv.Items.Clear(); Yenile(); };
-            Controls.Add(btnTemizle);
-            lblAltDurum = new Label { Location = new Point(16, 901), Size = new Size(710, 22), ForeColor = Color.FromArgb(60, 70, 85) };
+            lblAltDurum = new Label { Location = new Point(16, 711), Size = new Size(948, 20), ForeColor = Color.FromArgb(60, 70, 85) };
             Controls.Add(lblAltDurum);
 
             zamanlayici = new System.Windows.Forms.Timer { Interval = 1000 };
@@ -1779,8 +1780,8 @@ namespace Technoscope
             btnBaslat.Text = Dil.T("■ Durdur", "■ Stop", "■ Stopp"); btnBaslat.BackColor = Kirmizi;
             cmbKart.Enabled = btnYenile.Enabled = chkPaylas.Enabled = false;
             btnMaster.Enabled = true;
-            Durum(Dil.T("✓ Dinleniyor: ", "✓ Listening: ", "✓ Hört mit: ") + adr.Address + "  ·  224.0.1.129  ·  UDP 319/320", Yesil);
-            LogYaz(Dil.T("Dinleme başladı", "Listening started", "Mithören gestartet") + (chkPaylas.Checked ? Dil.T(" (port paylaşımlı)", " (shared ports)", " (Ports geteilt)") : ""));
+            Durum(Dil.T("✓ Dinleniyor: ", "✓ Listening: ", "✓ Hört mit: ") + adr.Address, Yesil);
+            LogYaz(Dil.T("Dinleme başladı", "Listening started", "Mithören gestartet") + ": " + adr.Address + " · 224.0.1.129 · UDP 319/320" + (chkPaylas.Checked ? Dil.T(" (port paylaşımlı)", " (shared ports)", " (Ports geteilt)") : ""));
             lblAltDurum.Text = Dil.T("İlk sonuçlar birkaç saniye içinde gelir.", "First results arrive within a few seconds.", "Erste Ergebnisse in wenigen Sekunden.");
             zamanlayici.Start();
         }
@@ -1851,7 +1852,7 @@ namespace Technoscope
             var liste = Iz.Kopya();
             var zs = Zaman.Simdi();
             Goster(liste, Degerlendirme.Ozetler(liste, zs), Degerlendirme.Uyarilar(liste, zs, Iz.Toplam, (simdi - basladi).TotalSeconds), zs);
-            lblSayac.Text = Iz.Toplam.ToString("N0", Dil.Kultur) + Dil.T(" mesaj", " messages", " Nachrichten") + "\n" + liste.Count + Dil.T(" PTP cihazı", " PTP devices", " PTP-Geräte");
+            lblSayac.Text = Iz.Toplam.ToString("N0", Dil.Kultur) + Dil.T(" mesaj", " messages", " Nachrichten") + "  ·  " + liste.Count + Dil.T(" PTP cihazı", " PTP devices", " PTP-Geräte");
             if (Mas != null)
             {
                 lblMaster.Text = (Mas.Pasif
@@ -1875,7 +1876,7 @@ namespace Technoscope
         {
             // Özet: alan başına en iyi master
             var sb = new StringBuilder();
-            foreach (var oz in ozet.Take(3))
+            foreach (var oz in ozet.Take(2))
             {
                 var e = oz.EnIyi;
                 if (e == null || e.SonAnnounce == null) { sb.AppendLine(oz.Alan + "  ·  " + oz.Istemci + Dil.T(" istemci, master yok", " clients, no master", " Clients, kein Master")); continue; }
@@ -1885,7 +1886,7 @@ namespace Technoscope
                 sb.AppendLine();
                 if (a.Surum == 2)
                     sb.Append("     P1/P2 " + a.Oncelik1 + "/" + a.Oncelik2 + "  ·  Class " + Ptp.SinifYazi(a.Sinif) + "  ·  " + Dil.T("Doğruluk ", "Accuracy ", "Genauigkeit ") + Ptp.DogrulukYazi(a.Dogruluk) +
-                              "  ·  " + Dil.T("Kaynak ", "Source ", "Quelle ") + Ptp.KaynakYazi(a.ZamanKaynagi) + "  ·  steps " + a.Adim);
+                              "  ·  " + Ptp.KaynakYazi(a.ZamanKaynagi));
                 else
                     sb.Append("     Stratum " + a.V1Stratum + "  ·  " + a.V1Kimlik + (a.V1Tercih ? Dil.T("  ·  tercih edilen", "  ·  preferred", "  ·  bevorzugt") : ""));
                 sb.Append("  ·  Sync " + Hiz(e.SyncHiz) + "/s" + (e.Surum == 2 ? "  ·  Announce " + Hiz(e.AnnounceHiz) + "/s" : "") + (e.IkiAdim ? Dil.T("  ·  iki adımlı", "  ·  two-step", "  ·  Two-Step") : Dil.T("  ·  tek adımlı", "  ·  one-step", "  ·  One-Step")) +
@@ -1895,7 +1896,7 @@ namespace Technoscope
             if (ozet.Count == 0) OzetBos();
             else { lblOzet.Text = sb.ToString().TrimEnd(); lblOzet.ForeColor = Metin; }
 
-            var u = uyarilar.Take(3).ToList();
+            var u = uyarilar.Take(2).ToList();
             lblUyari.Text = u.Count == 0
                 ? (ozet.Any(x => x.Masterlar.Count > 0) ? Dil.T("✓ Sorun görünmüyor.", "✓ No problems detected.", "✓ Keine Probleme erkannt.") : "")
                 : string.Join("\n", u.Select(x => (x.Seviye == 2 ? "✖ " : x.Seviye == 1 ? "⚠ " : "ℹ ") + x.Metin));
@@ -1918,7 +1919,7 @@ namespace Technoscope
                 string rol = s.BuPc ? Dil.T("Bu PC", "This PC", "Dieser PC") : s.Master ? (aktif ? "Master" : Dil.T("Master ✖", "Master ✖", "Master ✖")) : s.Istemci ? Dil.T("İstemci", "Client", "Client") : "?";
                 var satir = new[]
                 {
-                    rol, s.Alan, s.Ip, s.ClockId + (s.Port > 1 ? " /" + s.Port : ""), CihazBilgi.Uretici(Ptp.Mac(s.ClockId)),
+                    rol, s.AlanKisa, s.Ip, s.ClockId + (s.Port > 1 ? " /" + s.Port : ""), CihazBilgi.Uretici(Ptp.Mac(s.ClockId)),
                     a != null && a.Surum == 2 ? a.Oncelik1 + "/" + a.Oncelik2 : a != null ? "st " + a.V1Stratum : "",
                     a != null && a.Surum == 2 ? a.Sinif.ToString() : "",
                     a != null && a.Surum == 2 ? Ptp.DogrulukYazi(a.Dogruluk) : "",
@@ -2023,8 +2024,8 @@ namespace Technoscope
             cmbProfil.SelectedIndex = 1; nudDomain.Value = 127;
             btnBaslat.Text = Dil.T("■ Durdur", "■ Stop", "■ Stopp"); btnBaslat.BackColor = Kirmizi;
             btnMaster.Enabled = true;
-            Durum(Dil.T("✓ Dinleniyor: ", "✓ Listening: ", "✓ Hört mit: ") + "192.168.10.20  ·  224.0.1.129  ·  UDP 319/320", Yesil);
-            lblSayac.Text = "18.452" + Dil.T(" mesaj", " messages", " Nachrichten") + "\n9" + Dil.T(" PTP cihazı", " PTP devices", " PTP-Geräte");
+            Durum(Dil.T("✓ Dinleniyor: ", "✓ Listening: ", "✓ Hört mit: ") + "192.168.10.20", Yesil);
+            lblSayac.Text = "18.452" + Dil.T(" mesaj", " messages", " Nachrichten") + "  ·  9" + Dil.T(" PTP cihazı", " PTP devices", " PTP-Geräte");
 
             var t = Zaman.Simdi();
             var iz = new Izleyici();
@@ -2035,7 +2036,8 @@ namespace Technoscope
             {
                 ver(Ptp.AnnounceYap(127, gmA, k, -2, 100, 6, 0x21, 0x4E5D, 128, 37, 0x20), "192.168.10.2", k * 250);
                 ver(Ptp.SyncYap(127, gmA, k, -3), "192.168.10.2", k * 125);
-                long sn = (long)Zaman.Unix(t) + 37 + k / 8; ver(Ptp.FollowUpYap(127, gmA, k, -3, sn, 400000 + k * 125000000L % 1000000000), "192.168.10.2", k * 125 + 1);
+                long tk = (t.AddMilliseconds(k * 125 + 1) - Zaman.Epoch).Ticks + 3800; // +0.38 ms
+                ver(Ptp.FollowUpYap(127, gmA, k, -3, tk / 10000000 + 37, (tk % 10000000) * 100), "192.168.10.2", k * 125 + 1);
             }
             foreach (var c in new[] { "0090F9FFFE2201AA", "0090F9FFFE2201AB", "001DC1FFFE5A6B7C", "70B3D5FFFE0C0C01", "001B21FFFE3A4C5E" })
                 for (int k = 0; k < 4; k++) ver(Ptp.Baslik(Ptp.DelayReq, 44, 127, false, hex(c), 1, k, 0x7F, 0), "192.168.10." + (40 + c[15] % 10), k * 1000);
