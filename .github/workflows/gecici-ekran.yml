@@ -46,7 +46,7 @@ jobs:
                   $pr = Get-Process -Name $adi -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1
                   if ($pr) { $h = $pr.MainWindowHandle }
                 }
-                if ($h -eq [IntPtr]::Zero) { Write-Host "$($a.ad) $dil $tema: pencere yok"; Get-Process -Name $adi -ErrorAction SilentlyContinue | Stop-Process -Force; continue }
+                if ($h -eq [IntPtr]::Zero) { Write-Host "$($a.ad) $dil ${tema}: pencere yok"; Get-Process -Name $adi -ErrorAction SilentlyContinue | Stop-Process -Force; continue }
                 Start-Sleep -Seconds 4
                 $r = New-Object W+RECT; [W]::GetWindowRect($h, [ref]$r) | Out-Null
                 $bmp = New-Object System.Drawing.Bitmap ($r.R - $r.L), ($r.B - $r.T)
