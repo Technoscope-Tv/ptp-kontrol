@@ -1,0 +1,70 @@
+# Geçici: IP Ayarla ve DHCP Sunucusu'nun TR/EN/DE ekran görüntülerini alır (bu dal iş bitince silinir)
+name: Gecici ekran goruntusu
+on:
+  push:
+    branches: [gecici-ekran]
+jobs:
+  ekran:
+    runs-on: windows-latest
+    steps:
+      - name: Programlari indir, calistir, goruntu al
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          Add-Type -AssemblyName System.Drawing
+          Add-Type -TypeDefinition @"
+          using System; using System.Runtime.InteropServices;
+          public class W {
+            [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint f);
+            [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+            [DllImport("user32.dll")] public static extern bool GetClientRect(IntPtr h, out RECT r);
+            [DllImport("user32.dll")] public static extern bool ClientToScreen(IntPtr h, ref POINT p);
+            public struct RECT { public int L, T, R, B; }
+            public struct POINT { public int X, Y; }
+          }
+          "@
+          $araclar = @(
+            @{ ad = "ip";   url = "https://github.com/Technoscope-Tv/ip-ayarla/releases/download/v1.19/Technoscope_IP_Ayarla_v1.19.zip";        ayar = "IPAyarla.txt" },
+            @{ ad = "dhcp"; url = "https://github.com/Technoscope-Tv/dhcp-sunucusu/releases/download/v1.5/Technoscope_DHCP_Sunucusu_v1.5.zip"; ayar = "DhcpSunucu.txt" }
+          )
+          New-Item -ItemType Directory -Force ekran | Out-Null
+          $ayarKlasor = Join-Path $env:APPDATA "Technoscope"
+          New-Item -ItemType Directory -Force $ayarKlasor | Out-Null
+          foreach ($a in $araclar) {
+            $zip = "$($a.ad).zip"
+            Invoke-WebRequest -Uri $a.url -OutFile $zip
+            Expand-Archive $zip -DestinationPath $a.ad -Force
+            $exe = Get-ChildItem $a.ad -Filter *.exe | Select-Object -First 1
+            $adi = [IO.Path]::GetFileNameWithoutExtension($exe.Name)
+            foreach ($dil in "en", "tr", "de") {
+              foreach ($tema in "koyu", "acik") {
+                Set-Content -Path (Join-Path $ayarKlasor $a.ayar) -Value @("AYAR|dil|$dil", "AYAR|tema|$tema") -Encoding utf8
+                Start-Process -FilePath $exe.FullName | Out-Null
+                $h = [IntPtr]::Zero
+                for ($i = 0; $i -lt 60 -and $h -eq [IntPtr]::Zero; $i++) {
+                  Start-Sleep -Milliseconds 500
+                  $pr = Get-Process -Name $adi -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne [IntPtr]::Zero } | Select-Object -First 1
+                  if ($pr) { $h = $pr.MainWindowHandle }
+                }
+                if ($h -eq [IntPtr]::Zero) { Write-Host "$($a.ad) $dil $tema: pencere yok"; Get-Process -Name $adi -ErrorAction SilentlyContinue | Stop-Process -Force; continue }
+                Start-Sleep -Seconds 4
+                $r = New-Object W+RECT; [W]::GetWindowRect($h, [ref]$r) | Out-Null
+                $bmp = New-Object System.Drawing.Bitmap ($r.R - $r.L), ($r.B - $r.T)
+                $g = [System.Drawing.Graphics]::FromImage($bmp); $hdc = $g.GetHdc()
+                [W]::PrintWindow($h, $hdc, 2) | Out-Null
+                $g.ReleaseHdc($hdc); $g.Dispose()
+                $c = New-Object W+RECT; [W]::GetClientRect($h, [ref]$c) | Out-Null
+                $pt = New-Object W+POINT; [W]::ClientToScreen($h, [ref]$pt) | Out-Null
+                $kes = New-Object System.Drawing.Rectangle ($pt.X - $r.L), ($pt.Y - $r.T), $c.R, $c.B
+                $bmp.Clone($kes, $bmp.PixelFormat).Save("ekran\$($a.ad)-$dil-$tema.png", [System.Drawing.Imaging.ImageFormat]::Png)
+                $bmp.Dispose()
+                Write-Host "$($a.ad)-$dil-$tema.png  $($c.R)x$($c.B)"
+                Get-Process -Name $adi -ErrorAction SilentlyContinue | Stop-Process -Force
+                Start-Sleep -Seconds 1
+              }
+            }
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ekran
+          path: ekran/*.png
