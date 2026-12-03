@@ -1,4 +1,4 @@
-# Technoscope PTP-Monitor · Handbuch {#baslangic}
+# Technoscope PTP Monitor · Handbuch {#baslangic}
 
 Windows 10 / 11 · by Kamil Özgen · Technoscope
 
@@ -80,6 +80,18 @@ Macht den Computer vorübergehend zum PTPv2-Grandmaster, wenn vor Ort noch keine
 
 > **Nur für Tests und Labor.** Software-Zeitstempel lassen die Uhr um Hunderte Mikrosekunden schwanken. Nicht im Live-Netz verwenden. Dante-Geräte nutzen standardmäßig PTPv1 und folgen diesem Modus nur mit aktiviertem AES67-Modus.
 
+
+## Aktualisierung {#guncelleme}
+
+Beim Start prüft das Programm einmal im Internet, ob es eine neue Version gibt. Ohne Internet wird nichts angezeigt.
+
+- Gibt es eine neue Version, erscheint im Kopfbereich statt "by Kamil Özgen · Technoscope" ein gelber Link: **Neue Version vX.Y verfügbar · Aktualisieren**.
+- Nach einem Klick fragt das Programm nach. Mit **Ja** lädt es die neue Version in denselben Ordner, startet sie und löscht die alte exe.
+- Das Programm installiert nie etwas von selbst. Ohne Klick ändert sich nichts.
+- Läuft das Mithören oder der Master-Modus, zuerst stoppen.
+- Ihre Einstellungen bleiben erhalten.
+- Liegt das Programm in einem Ordner ohne Schreibrecht, öffnet sich die Release-Seite im Browser; dort die neue Zip-Datei laden.
+- Zeigt eine Desktop-Verknüpfung auf die alte exe, die Verknüpfung für die neue exe neu anlegen (der Dateiname enthält die Version).
 ## Fehlersuche {#sorunlar}
 
 - **Keine Nachrichten:** Richtige Karte gewählt? Bei IGMP-Snooping: ist ein Querier aktiv? Liegt PTP in einem anderen VLAN? Wurde die Firewall-Regel angelegt (als Administrator starten)?

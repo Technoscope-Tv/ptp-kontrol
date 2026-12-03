@@ -1,4 +1,4 @@
-# Technoscope PTP Kontrol · Kullanım kılavuzu {#baslangic}
+# Technoscope PTP Monitor · Kullanım kılavuzu {#baslangic}
 
 Windows 10 / 11 · by Kamil Özgen · Technoscope
 
@@ -80,6 +80,18 @@ Sahada henüz grandmaster yokken bilgisayarı geçici bir PTPv2 grandmaster yapa
 
 > **Sadece test ve lab için.** Yazılım zaman damgası yüzünden saat yüzlerce mikrosaniye oynayabilir. Canlı yayın ağında kullanmayın. Dante cihazları varsayılan olarak PTPv1 kullanır; bu modu ancak AES67 modu açıksa takip ederler.
 
+
+## Güncelleme {#guncelleme}
+
+Program açılışta internetten yeni sürüm olup olmadığına bir kez bakar. İnternet yoksa hiçbir şey göstermez.
+
+- Yeni sürüm varsa başlıkta "by Kamil Özgen · Technoscope" yazısının yerinde sarı bir bağlantı çıkar: **Yeni sürüm vX.Y hazır · Güncelle**.
+- Bağlantıya basınca program onay ister. **Evet** derseniz yeni sürümü indirir, aynı klasöre koyar, yeni sürümü açar ve eski exe'yi siler.
+- Program kendiliğinden hiçbir şey kurmaz. Siz basmadıkça bir şey değişmez.
+- Dinleme ya da Master modu açıksa önce durdurun.
+- Ayarlarınız korunur.
+- Program yazılamayan bir klasördeyse sürüm sayfası tarayıcıda açılır; yeni zip'i oradan indirin.
+- Masaüstü kısayolu eski exe'yi gösteriyorsa yeni exe için kısayolu yeniden oluşturun (dosya adında sürüm numarası var).
 ## Sorunlar {#sorunlar}
 
 - **Hiç mesaj gelmiyor:** Doğru kart mı seçili? Switch'te IGMP snooping varsa bir querier açık mı? PTP başka bir VLAN'da mı? Güvenlik duvarı kuralı eklendi mi (program yönetici olarak açılmalı)?

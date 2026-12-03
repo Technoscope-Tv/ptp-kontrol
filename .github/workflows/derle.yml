@@ -15,7 +15,7 @@ jobs:
       - name: Exe'yi derle
         shell: pwsh
         run: |
-          $ad = "Technoscope_PTP_Kontrol"
+          $ad = "Technoscope_PTP_Monitor"
           $kaynak = "PtpKontrol.cs"
           $m = Select-String -Path $kaynak -Pattern 'AssemblyVersion\("(\d+)\.(\d+)\.' | Select-Object -First 1
           if (-not $m) { throw "AssemblyVersion bulunamadı" }
@@ -65,7 +65,6 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force cikti | Out-Null
           Copy-Item $env:EXE cikti/
-          Copy-Item PtpKontrol.cs "cikti/$($env:AD)_$($env:SURUM)_kaynak.cs"
           Compress-Archive -Path cikti/* -DestinationPath "$($env:AD)_$($env:SURUM).zip" -Force
           "ZIP=$($env:AD)_$($env:SURUM).zip" >> $env:GITHUB_ENV
       - uses: actions/upload-artifact@v4
@@ -80,5 +79,5 @@ jobs:
           gh release view $env:SURUM *> $null
           if ($LASTEXITCODE -eq 0) { "$env:SURUM zaten yayında, atlandı."; exit 0 }
           $notlar = "surum-notlari/$env:SURUM.md"
-          if (-not (Test-Path $notlar)) { "Technoscope PTP Kontrol $env:SURUM" | Out-File -Encoding utf8 $notlar }
-          gh release create $env:SURUM $env:ZIP --target $env:GITHUB_SHA --title "Technoscope PTP Kontrol $($env:SURUM.TrimStart('v'))" --notes-file $notlar
+          if (-not (Test-Path $notlar)) { "Technoscope PTP Monitor $env:SURUM" | Out-File -Encoding utf8 $notlar }
+          gh release create $env:SURUM $env:ZIP --target $env:GITHUB_SHA --title "Technoscope PTP Monitor $($env:SURUM.TrimStart('v'))" --notes-file $notlar

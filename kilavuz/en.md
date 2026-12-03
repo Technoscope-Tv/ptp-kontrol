@@ -80,6 +80,18 @@ Turns the computer into a temporary PTPv2 grandmaster when there is no grandmast
 
 > **For tests and labs only.** Software timestamps can make the clock wander by hundreds of microseconds. Do not use on a live production network. Dante devices use PTPv1 by default and follow this mode only with AES67 mode enabled.
 
+
+## Updates {#guncelleme}
+
+When it starts, the program checks once on the internet whether a new version exists. Without internet it shows nothing.
+
+- If there is a new version, a yellow link replaces "by Kamil Özgen · Technoscope" in the header: **New version vX.Y available · Update**.
+- Click it and the program asks first. If you click **Yes**, it downloads the new version into the same folder, starts it and deletes the old exe.
+- The program never installs anything by itself. Nothing changes until you click.
+- If listening or Master mode is on, stop it first.
+- Your settings are kept.
+- If the program is in a folder it cannot write to, the release page opens in your browser; download the new zip there.
+- If a desktop shortcut points to the old exe, create it again for the new exe (the file name contains the version).
 ## Troubleshooting {#sorunlar}
 
 - **No messages:** right card selected? If the switch uses IGMP snooping, is a querier active? Is PTP on another VLAN? Was the firewall rule added (run as administrator)?

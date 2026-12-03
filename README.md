@@ -1,4 +1,4 @@
-# Technoscope PTP Kontrol
+# Technoscope PTP Monitor
 
 **Ağdaki PTP saatlerini izler · ST 2110, AES67, Dante** · *Monitors the PTP clocks on the network* · *Überwacht die PTP-Uhren im Netz*
 
@@ -6,7 +6,7 @@ by **Kamil Özgen · Technoscope**
 
 🇹🇷 [Türkçe](#türkçe) · 🇬🇧 [English](#english) · 🇩🇪 [Deutsch](#deutsch)
 
-<img src="ekran/ptp-tr-acik.png" alt="Technoscope PTP Kontrol" width="640">
+<img src="ekran/ptp-tr-acik.png" alt="Technoscope PTP Monitor" width="640">
 
 ---
 
@@ -25,7 +25,7 @@ Ağdaki PTP (IEEE 1588) trafiğini dinler: hangi cihaz grandmaster, kaç master 
 - **Türkçe, English, Deutsch** · koyu / açık tema
 
 ### İndirme ve kullanım
-1. [**Releases**](https://github.com/Technoscope-Tv/ptp-kontrol/releases/latest) sayfasından son sürümün zip dosyasını indirin, açın, exe'ye çift tıklayın.
+1. [**Releases**](https://github.com/Technoscope-Tv/ptp-monitor/releases/latest) sayfasından son sürümün zip dosyasını indirin, açın, exe'ye çift tıklayın.
 2. Yönetici izni ister (UDP 319/320 güvenlik duvarı kuralı için); **Evet**'e tıklayın.
 3. Ağ kartını seçin, gerekiyorsa Dante kutucuğunu işaretleyin, **Dinlemeyi başlat**'a basın.
 
@@ -49,7 +49,7 @@ Listens to the PTP (IEEE 1588) traffic on the network: which device is grandmast
 - **Export to Excel**, event log, **user manual** (**?** or **F1**, offline) · [English](kilavuz/en.md)
 - **Türkçe, English, Deutsch** · dark / light theme
 
-Download the zip from [**Releases**](https://github.com/Technoscope-Tv/ptp-kontrol/releases/latest), unzip, run the exe and click **Yes** for administrator rights. No installation needed. Windows 10/11.
+Download the zip from [**Releases**](https://github.com/Technoscope-Tv/ptp-monitor/releases/latest), unzip, run the exe and click **Yes** for administrator rights. No installation needed. Windows 10/11.
 
 > **Note:** A troubleshooting tool, not a measuring instrument: software timestamps cannot measure offset at nanosecond level, and master mode is for tests and labs, not live production.
 
@@ -69,7 +69,7 @@ Hört den PTP-Verkehr (IEEE 1588) im Netz mit: welches Gerät Grandmaster ist, w
 - **Excel-Export**, Ereignisprotokoll, **Handbuch** (**?** oder **F1**, offline) · [Deutsch](kilavuz/de.md)
 - **Türkçe, English, Deutsch** · dunkles / helles Design
 
-Zip unter [**Releases**](https://github.com/Technoscope-Tv/ptp-kontrol/releases/latest) herunterladen, entpacken, exe starten und Administratorrechte mit **Ja** bestätigen. Keine Installation. Windows 10/11.
+Zip unter [**Releases**](https://github.com/Technoscope-Tv/ptp-monitor/releases/latest) herunterladen, entpacken, exe starten und Administratorrechte mit **Ja** bestätigen. Keine Installation. Windows 10/11.
 
 > **Hinweis:** Ein Diagnosewerkzeug, kein Messgerät: Software-Zeitstempel erlauben keine Offset-Messung im Nanosekundenbereich, und der Master-Modus ist für Tests und Labor, nicht für den Live-Betrieb.
 
