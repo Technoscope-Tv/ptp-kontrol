@@ -26,8 +26,8 @@ using System.Windows.Forms;
 [assembly: AssemblyCompany("Kamil Özgen · Technoscope")]
 [assembly: AssemblyCopyright("© 2026 Kamil Özgen · Technoscope")]
 [assembly: AssemblyDescription("PTP (IEEE 1588) izleme aracı: ST 2110, AES67, Dante")]
-[assembly: AssemblyVersion("1.2.0.0")]
-[assembly: AssemblyFileVersion("1.2.0.0")]
+[assembly: AssemblyVersion("1.3.0.0")]
+[assembly: AssemblyFileVersion("1.3.0.0")]
 
 namespace Technoscope
 {
@@ -1684,7 +1684,7 @@ namespace Technoscope
 
         public AnaForm()
         {
-            Text = Baslik;
+            Text = Baslik + " v" + Assembly.GetExecutingAssembly().GetName().Version.ToString(2);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             if (Program.SonKonum.HasValue) { StartPosition = FormStartPosition.Manual; Location = Program.SonKonum.Value; }
@@ -1753,7 +1753,7 @@ namespace Technoscope
             SosyalEkle(header, 870);
             header.Controls.Add(new Label { Text = Dil.T("PTP Monitor", "PTP Monitor", "PTP-Monitor"), Location = new Point(126, 22), AutoSize = true, ForeColor = Color.White, Font = new Font("Segoe UI Semibold", 20f), BackColor = Koyu });
             header.Controls.Add(new Label { Text = Dil.T("Ağdaki PTP saatlerini izler · ST 2110, AES67, Dante", "Monitors the PTP clocks on the network · ST 2110, AES67, Dante", "Überwacht die PTP-Uhren im Netz · ST 2110, AES67, Dante"), Location = new Point(129, 64), AutoSize = true, ForeColor = AcikMavi, Font = new Font("Segoe UI", 10.5f), BackColor = Koyu });
-            var lblBy = new Label { Text = "by Kamil Özgen  ·  Technoscope", Location = new Point(129, 86), AutoSize = true, ForeColor = Color.FromArgb(120, 140, 170), Font = new Font("Segoe UI", 9f), BackColor = Koyu };
+            var lblBy = new Label { Text = "by Kamil Özgen  ·  Technoscope  ·  v" + Assembly.GetExecutingAssembly().GetName().Version.ToString(2), Location = new Point(129, 86), AutoSize = true, ForeColor = Color.FromArgb(120, 140, 170), Font = new Font("Segoe UI", 9f), BackColor = Koyu };
             header.Controls.Add(lblBy);
             Guncelleme.Bagla(this, lblBy, () => Iz != null || Mas != null, Baslik, Dil.T("Güncellemeden önce dinlemeyi ve Master modunu durdurun.", "Stop listening and Master mode before updating.", "Vor dem Aktualisieren bitte Mithören und Master-Modus stoppen."));
 
